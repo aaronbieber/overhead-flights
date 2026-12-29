@@ -65,6 +65,7 @@ With adsb.im and TFMS, the app looks past up to 8 of the nearest planes to find 
 
 ```sh
 pixlet check .                      # the checks tronbyt/apps applies
+python3 preview.py                  # rebuild the README image (needs Pillow)
 pixlet render overhead_flights.star tar1090_url=http://your-receiver/tar1090
 pixlet serve overhead_flights.star   # preview in a browser, with the settings form
 ```
