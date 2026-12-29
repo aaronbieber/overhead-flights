@@ -1,2 +1,3 @@
 .starcache/
 *.webp
+!overheadflights.webp

@@ -7,6 +7,14 @@ A [Pixlet](https://github.com/tronbyt/pixlet) app for a 64x32 [Tronbyt](https://
 - **Bottom:** scrolling airline, aircraft type, altitude and ground speed.
 - **Nothing in range:** a clock.
 
+![Preview with sample data](overheadflights.webp)
+
+## How it differs from other flight apps
+
+Most flight apps ask a public aggregator what is near a location. This one reads **your own receiver**, shows only the nearest aircraft, and adds where it is going and how far along it is, plus a line of its recent altitude. You choose where routes come from, including your own FAA flight-plan lookup.
+
+It is drawn for 64x32 displays.
+
 ## Requirements
 
 - A [Tronbyt server](https://github.com/tronbyt/server) with a 64x32 device.
@@ -17,7 +25,7 @@ A [Pixlet](https://github.com/tronbyt/pixlet) app for a 64x32 [Tronbyt](https://
 
 1. Download [`overhead_flights.star`](overhead_flights.star). Keep the file name.
 2. In the Tronbyt web UI, add an app to your device and upload the file as a custom app. (The server's administrator can disable uploads.)
-3. Open the app's settings, set **tar1090 address**, and pick a **Route source**. Until the address points at your receiver, the app fails to render.
+3. Open the app's settings, set **tar1090 address**, and pick a **Route source**. Until an address is set, the app shows sample data.
 4. Set the app's refresh interval to 1 minute, so the display follows the sky.
 
 The server names an uploaded app after its folder, so it is listed as `overhead_flights`. The upload **is** the running app: deleting it stops it.
@@ -28,7 +36,7 @@ To update, upload the new version, or copy it over the installed file in the ser
 
 | Setting | Default | Meaning |
 |---|---|---|
-| tar1090 address | `http://raspberrypi.local/tar1090` | Base URL, without `/data/aircraft.json`. Change this. |
+| tar1090 address | empty | Base URL without `/data/aircraft.json`, for example `http://raspberrypi.local/tar1090`. Empty shows sample data. |
 | Range (nautical miles) | 50 | Ignore aircraft farther than this from the receiver. |
 | Altitude line: longest history (minutes) | 30 | The line shows the plane's current track, up to this long. |
 | Route source | adsb.im | Where origin and destination come from (below). |
@@ -56,7 +64,7 @@ With adsb.im and TFMS, the app looks past up to 8 of the nearest planes to find 
 ## Development
 
 ```sh
-pixlet lint overhead_flights.star
+pixlet check .                      # the checks tronbyt/apps applies
 pixlet render overhead_flights.star tar1090_url=http://your-receiver/tar1090
 pixlet serve overhead_flights.star   # preview in a browser, with the settings form
 ```

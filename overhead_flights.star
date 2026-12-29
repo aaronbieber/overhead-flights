@@ -13,7 +13,7 @@ load("render.star", "render")
 load("schema.star", "schema")
 load("time.star", "time")
 
-DEFAULT_TAR1090 = "http://raspberrypi.local/tar1090"
+EXAMPLE_TAR1090 = "http://raspberrypi.local/tar1090"
 TRACK_GAP_SECONDS = 120  # a gap in the history longer than this starts a new track
 DEFAULT_TRAIL_MINUTES = "30"  # the line shows the whole track, but at most this many minutes of it
 MAX_TRIES = 8  # how many planes to look up before giving up on finding airport codes
@@ -555,8 +555,22 @@ def clock_view(tz):
         ),
     )
 
+def sample_view():
+    # Shown until a tar1090 address is set. A made-up flight, labelled as such, with no network requests.
+    plane = {"flight": "SAMPLE1", "alt_baro": 24000, "gs": 430, "t": "B738", "lat": 0, "lon": 0}
+    route = {
+        "origin": {"iata_code": "JFK"},
+        "destination": {"iata_code": "LAX"},
+        "progress": 0.4,
+        "airline": {"name": "Sample data: set your tar1090 address"},
+    }
+    track = [(0, 4000), (200, 12000), (400, 19000), (600, 24000), (900, 24000)]
+    return plane_view(plane, route, track, 900, "JFK")
+
 def main(config):
-    base_url = config.get("tar1090_url") or DEFAULT_TAR1090
+    base_url = (config.get("tar1090_url") or "").strip()
+    if base_url == "":
+        return sample_view()
     max_nm = float(config.get("max_nm") or DEFAULT_MAX_NM)
     tz = config.get("timezone") or DEFAULT_TIMEZONE
     home = (config.get("home_airport") or "").strip().upper()
@@ -620,9 +634,9 @@ def get_schema():
             schema.Text(
                 id = "tar1090_url",
                 name = "tar1090 address",
-                desc = "Base address of your tar1090, without /data/aircraft.json.",
+                desc = "Base address of your tar1090, without /data/aircraft.json, for example %s. Sample data is shown until set." % EXAMPLE_TAR1090,
                 icon = "plane",
-                default = DEFAULT_TAR1090,
+                default = "",
             ),
             schema.Text(
                 id = "max_nm",
@@ -656,6 +670,7 @@ def get_schema():
                 desc = "Used when the route source is FlightAware. Each new flight looked up costs a fraction of a cent against your AeroAPI allowance. Without a key, routes are unknown.",
                 icon = "key",
                 default = "",
+                secret = True,
             ),
             schema.Text(
                 id = "aeroapi_daily_cap",

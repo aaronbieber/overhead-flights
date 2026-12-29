@@ -1,7 +1,14 @@
 ---
 id: overhead-flights
-name: tar1090 Nearby Flights
-summary: Closest planes, own tar1090
-desc: "The aircraft closest to your own tar1090 receiver, with origin and destination, a progress arrow, the callsign, and a scrolling airline, type, altitude and speed line. Clock when nothing is in range. Routes from adsb.im, FlightAware AeroAPI or a local FAA TFMS lookup; airline and type from adsbdb.com."
-author: Aaron
+name: Tar1090 Nearby Flights
+summary: Nearest plane from your tar1090
+desc: The aircraft nearest your own tar1090 receiver, with its route, progress, altitude history, airline, type and speed.
+author: Aaron Bieber
 category: transit
+fileName: overhead_flights.star
+packageName: overheadflights
+recommendedInterval: 1
+tags:
+  - real-time
+  - adsb
+  - flights
