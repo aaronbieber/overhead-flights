@@ -75,3 +75,7 @@ If renders fail with timeouts on a slow route or type lookup, raise the server's
 ## Privacy
 
 The app sends the callsigns (and for adsb.im, positions) of aircraft near your receiver to the services above. That can reveal roughly where you are.
+
+## License
+
+[MIT](LICENSE)
